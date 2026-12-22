@@ -17,20 +17,20 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "linear-gradient(135deg, #0b0b0f 0%, #1e1b4b 100%)",
-          color: "#ffffff",
+          background: "#120f0d",
+          color: "#f3eee4",
         }}
       >
-        <div style={{ display: "flex", fontSize: 32, color: "#a5b4fc" }}>Portofolio</div>
+        <div style={{ display: "flex", fontSize: 30, color: "#ee8a63" }}>Portofolio</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 84, fontWeight: 800 }}>
+          <div style={{ display: "flex", fontSize: 88, fontWeight: 700 }}>
             {siteConfig.name}
           </div>
-          <div style={{ display: "flex", fontSize: 40, color: "#c7d2fe", marginTop: 16 }}>
+          <div style={{ display: "flex", fontSize: 40, color: "#b9b0a2", marginTop: 16 }}>
             {siteConfig.role}
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#94a3b8" }}>
+        <div style={{ display: "flex", fontSize: 28, color: "#8d857a" }}>
           {siteConfig.location}
         </div>
       </div>

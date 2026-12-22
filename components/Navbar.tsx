@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { navLinks, siteConfig } from "@/data/site";
@@ -14,7 +13,6 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("#home");
 
-  // Efek saat scroll
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -22,7 +20,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Scroll spy
+  // Menandai menu sesuai bagian yang sedang dilihat
   useEffect(() => {
     const elements = navLinks
       .map((link) => document.querySelector(link.href))
@@ -61,37 +59,39 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b backdrop-blur-xl transition-colors duration-300",
-        scrolled ? "border-border bg-background/75" : "border-transparent bg-background/40"
+        "sticky top-0 z-50 w-full border-b backdrop-blur-md transition-colors duration-300",
+        scrolled ? "border-border bg-background/85" : "border-transparent bg-background/60"
       )}
     >
       <Container className="flex h-16 items-center justify-between">
         <a
           href="#home"
-          className="flex h-11 items-center gap-2.5 rounded-xl font-heading text-lg font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          aria-label={`${siteConfig.name} — ke beranda`}
+          aria-label={`${siteConfig.name}, ke beranda`}
+          className="inline-flex h-11 items-center font-heading text-xl font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-accent-foreground">
-            {siteConfig.shortName.charAt(0).toUpperCase()}
-          </span>
-          <span>{siteConfig.shortName}</span>
+          {siteConfig.shortName}
+          <span className="text-accent-text">.</span>
         </a>
 
         <nav aria-label="Navigasi utama" className="hidden md:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   aria-current={active === link.href ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                    active === link.href
-                      ? "bg-muted text-foreground"
-                      : "text-muted-foreground"
+                    "relative inline-flex min-h-[44px] items-center px-3 text-sm transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                    active === link.href ? "text-foreground" : "text-muted-foreground"
                   )}
                 >
                   {link.label}
+                  {active === link.href && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3 bottom-2 h-px bg-accent"
+                    />
+                  )}
                 </a>
               </li>
             ))}
@@ -125,18 +125,18 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden border-t bg-background/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-t bg-background md:hidden"
           >
-            <Container className="py-4">
-              <ul className="flex flex-col gap-1">
+            <Container className="py-3">
+              <ul className="flex flex-col">
                 {navLinks.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        "flex min-h-[48px] items-center rounded-xl px-4 text-base font-medium transition-colors duration-200 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                        active === link.href ? "bg-muted text-foreground" : "text-muted-foreground"
+                        "flex min-h-[48px] items-center font-heading text-xl transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                        active === link.href ? "text-accent-text" : "text-foreground"
                       )}
                     >
                       {link.label}
@@ -144,11 +144,6 @@ export function Navbar() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-3 border-t pt-4">
-                <Button href="#contact" size="lg" className="w-full" onClick={() => setOpen(false)}>
-                  Hubungi Saya
-                </Button>
-              </div>
             </Container>
           </motion.div>
         )}

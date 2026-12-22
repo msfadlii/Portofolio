@@ -8,12 +8,9 @@ import {
   ChevronRight,
   Github,
   Globe,
-  Image as ImageIcon,
   Maximize2,
-  PenTool,
   X,
 } from "lucide-react";
-import { Badge } from "@/components/Badge";
 import { BlurImage } from "@/components/BlurImage";
 import { Button } from "@/components/Button";
 import { ImageLightbox } from "@/components/ImageLightbox";
@@ -35,6 +32,17 @@ function Detail({ label, children }: { label: string; children: React.ReactNode 
         {label}
       </dt>
       <dd className="mt-1 text-sm font-medium">{children}</dd>
+    </div>
+  );
+}
+
+function CaseBlock({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="mt-6">
+      <h3 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        {label}
+      </h3>
+      <p className="mt-2 text-sm leading-relaxed">{children}</p>
     </div>
   );
 }
@@ -141,6 +149,8 @@ export function ProjectModal({
 
   const showGallery = view === "gallery" || !isFigma;
 
+  const stack = Array.from(new Set([...(project.tools ?? []), ...project.tags]));
+
   return (
     <motion.div
       className="fixed inset-0 z-[80] flex items-stretch justify-center sm:items-center sm:p-6"
@@ -169,14 +179,7 @@ export function ProjectModal({
       >
         {/* Header */}
         <div className="flex items-center justify-between gap-3 border-b px-4 py-3 sm:px-6">
-          <Badge variant="accent">
-            {project.type === "figma" ? (
-              <PenTool className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-            {project.type === "figma" ? "Figma" : "Screenshot"}
-          </Badge>
+          <p className="font-heading text-lg font-medium">Detail project</p>
           <button
             type="button"
             onClick={onClose}
@@ -355,52 +358,53 @@ export function ProjectModal({
 
             {/* Info */}
             <div className="min-w-0 lg:col-span-2">
-              <p className="text-sm font-medium text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 {project.category} · {project.year}
               </p>
               <h2
                 id={`modal-title-${project.id}`}
-                className="mt-2 font-heading text-2xl font-bold tracking-tight sm:text-3xl"
+                className="mt-2 font-heading text-3xl font-medium leading-tight tracking-tight"
               >
                 {project.title}
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              <p className="mt-4 leading-relaxed text-muted-foreground">
                 {project.longDescription ?? project.description}
               </p>
 
-              <dl className="mt-6 grid grid-cols-2 gap-4 border-y py-5">
-                {project.role && <Detail label="Peran">{project.role}</Detail>}
-                {project.duration && <Detail label="Durasi">{project.duration}</Detail>}
-                <Detail label="Tahun">{project.year}</Detail>
-                <Detail label="Kategori">{project.category}</Detail>
-              </dl>
+              {project.problem && <CaseBlock label="Latar belakang">{project.problem}</CaseBlock>}
 
-              {project.tools && project.tools.length > 0 && (
-                <div className="mt-5">
-                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                    Tools
-                  </p>
-                  <ul className="mt-2 flex flex-wrap gap-2">
-                    {project.tools.map((tool) => (
-                      <li key={tool}>
-                        <Badge variant="accent">{tool}</Badge>
+              {project.highlights && project.highlights.length > 0 && (
+                <div className="mt-6">
+                  <h3 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                    Fitur utama
+                  </h3>
+                  <ul className="mt-2 space-y-2 text-sm leading-relaxed">
+                    {project.highlights.map((h) => (
+                      <li key={h} className="flex gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                        />
+                        {h}
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
 
+              {project.process && <CaseBlock label="Cara pengerjaan">{project.process}</CaseBlock>}
+              {project.result && <CaseBlock label="Hasil">{project.result}</CaseBlock>}
+
+              <dl className="mt-6 grid grid-cols-2 gap-4 border-y py-5">
+                {project.role && <Detail label="Peran">{project.role}</Detail>}
+                {project.duration && <Detail label="Durasi">{project.duration}</Detail>}
+              </dl>
+
               <div className="mt-5">
-                <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Teknologi & Tag
-                </p>
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <li key={tag}>
-                      <Badge variant="outline">{tag}</Badge>
-                    </li>
-                  ))}
-                </ul>
+                <h3 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Dibuat dengan
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed">{stack.join(" · ")}</p>
               </div>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

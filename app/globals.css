@@ -4,30 +4,30 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 7%;
-    --card: 0 0% 100%;
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 38%;
-    --border: 240 6% 90%;
-    /* Aksen: indigo. Ubah di sini untuk mengganti warna utama */
-    --accent: 243 75% 59%;
-    --accent-foreground: 0 0% 100%;
-    --accent-text: 243 75% 50%;
-    --gradient-to: 262 83% 50%;
+    --background: 40 33% 96%;
+    --foreground: 24 14% 12%;
+    --card: 40 38% 98.5%;
+    --muted: 38 24% 91%;
+    --muted-foreground: 25 8% 36%;
+    --border: 36 18% 84%;
+    /* Aksen: terakota. Ubah di sini untuk mengganti warna utama */
+    --accent: 14 62% 40%;
+    --accent-foreground: 40 40% 98%;
+    --accent-text: 14 65% 38%;
+    --gradient-to: 14 65% 38%;
   }
 
   .dark {
-    --background: 240 10% 5%;
-    --foreground: 0 0% 96%;
-    --card: 240 8% 8%;
-    --muted: 240 6% 12%;
-    --muted-foreground: 240 5% 66%;
-    --border: 240 6% 18%;
-    --accent: 243 75% 59%;
-    --accent-foreground: 0 0% 100%;
-    --accent-text: 234 89% 76%;
-    --gradient-to: 280 85% 75%;
+    --background: 24 10% 7%;
+    --foreground: 38 25% 92%;
+    --card: 24 9% 10%;
+    --muted: 24 8% 14%;
+    --muted-foreground: 32 9% 66%;
+    --border: 24 8% 20%;
+    --accent: 16 78% 60%;
+    --accent-foreground: 24 20% 8%;
+    --accent-text: 18 80% 68%;
+    --gradient-to: 18 80% 68%;
   }
 
   * {
@@ -62,16 +62,27 @@
 }
 
 @layer components {
+  /* Dipertahankan agar halaman 404 tetap jalan; sekarang berwarna solid */
   .text-gradient {
-    background-image: linear-gradient(
-      120deg,
-      hsl(var(--accent-text)),
-      hsl(var(--gradient-to))
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: hsl(var(--accent-text));
   }
+}
+
+/* Tekstur butiran halus agar latar tidak terasa datar.
+   Hapus blok ini kalau tidak suka. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark body::before {
+  opacity: 0.07;
+  filter: invert(1);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,64 +1,68 @@
-import { Badge } from "@/components/Badge";
 import { BlurImage } from "@/components/BlurImage";
 import { Container } from "@/components/Container";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
-import { siteConfig, skills, stats } from "@/data/site";
+import { experiences, siteConfig, skillGroups } from "@/data/site";
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-20 border-t bg-muted/30 py-20 md:py-28">
+    <section id="about" className="scroll-mt-20 border-t bg-muted/40 py-20 md:py-28">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <Reveal>
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] border bg-muted shadow-soft">
+        <Reveal>
+          <SectionTitle title="Tentang saya" />
+        </Reveal>
+
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-xl border bg-muted lg:mx-0">
               <BlurImage
                 src={siteConfig.avatar}
                 alt={`Foto ${siteConfig.name}`}
                 fill
-                sizes="(min-width: 1024px) 384px, 90vw"
+                sizes="(min-width: 1024px) 320px, 80vw"
                 className="object-cover"
               />
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <SectionTitle
-              eyebrow="Tentang saya"
-              title="Desain yang bagus lahir dari pemahaman yang dalam"
-            />
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <Reveal delay={0.1} className="lg:col-span-8">
+            <div className="space-y-5 text-lg leading-relaxed">
               {siteConfig.bio.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            <h3 className="mt-8 text-sm font-semibold uppercase tracking-widest text-foreground">
-              Skill & Tools
-            </h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {skills.map((skill) => (
-                <li key={skill}>
-                  <Badge variant="accent" className="px-4 py-1.5 text-sm">
-                    {skill}
-                  </Badge>
-                </li>
+            <h3 className="mt-10 font-heading text-xl font-medium">Yang biasa saya pakai</h3>
+            <dl className="mt-4 divide-y border-y">
+              {skillGroups.map((group) => (
+                <div key={group.label} className="grid grid-cols-[6.5rem_1fr] gap-4 py-3 text-sm">
+                  <dt className="text-muted-foreground">{group.label}</dt>
+                  <dd>{group.items.join(", ")}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </Reveal>
         </div>
 
-        <Reveal delay={0.1} className="mt-16">
-          <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="rounded-2xl border bg-card p-6 text-center shadow-soft">
-                <dt className="order-2 mt-1 text-sm text-muted-foreground">{stat.label}</dt>
-                <dd className="text-gradient font-heading text-4xl font-extrabold">
-                  {stat.value}
-                </dd>
-              </div>
+        <Reveal className="mt-20">
+          <h3 className="font-heading text-2xl font-medium tracking-tight sm:text-3xl">
+            Pengalaman dan pendidikan
+          </h3>
+          <ol className="mt-6 divide-y border-y">
+            {experiences.map((exp) => (
+              <li
+                key={`${exp.title}-${exp.period}`}
+                className="grid gap-2 py-6 md:grid-cols-[11rem_1fr] md:gap-8"
+              >
+                <p className="text-sm text-muted-foreground">{exp.period}</p>
+                <div>
+                  <h4 className="font-heading text-lg font-medium">{exp.title}</h4>
+                  <p className="text-sm text-muted-foreground">{exp.organization}</p>
+                  <p className="mt-3 max-w-2xl leading-relaxed">{exp.description}</p>
+                </div>
+              </li>
             ))}
-          </dl>
+          </ol>
         </Reveal>
       </Container>
     </section>

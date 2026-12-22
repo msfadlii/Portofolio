@@ -2,6 +2,8 @@ export interface SiteConfig {
   name: string;
   shortName: string;
   role: string;
+  /** Kalimat besar di hero. "highlight" tampil miring dan berwarna aksen */
+  headline: { before: string; highlight: string; after: string };
   tagline: string;
   bio: string[];
   description: string;
@@ -17,7 +19,6 @@ export interface SiteConfig {
   cvUrl: string;
   avatar: string;
   url: string;
-  availableForWork: boolean;
   showWhatsAppButton: boolean;
 }
 
@@ -25,58 +26,66 @@ export const siteConfig: SiteConfig = {
   name: "M. Sultan Fadli",
   shortName: "Fadli",
   role: "Software Developer",
+  headline: {
+    before: "Saya developer yang membuat ",
+    highlight: "sistem informasi berbasis web",
+    after: ", dari menggali kebutuhan sampai bisa dipakai.",
+  },
+  // CEK: sesuaikan kalau ada yang tidak pas
   tagline:
-    "Saya merancang dan membangun produk digital yang rapi, cepat, dan nyaman digunakan.",
+    "Lulusan Teknik Informatika ITATS Surabaya. Saya paling sering memakai Laravel dan MySQL, dengan rancangan tampilan di Figma. Sekarang saya mencari pekerjaan sebagai software developer, dan terbuka juga kalau ada yang ingin dibuatkan aplikasi.",
+  // CEK: tiga paragraf ini saya susun dari data pengalamanmu
   bio: [
-    "Saya adalah Software Developer yang berbasis di Surabaya. Saya senang mengubah ide yang rumit menjadi solusi yang sederhana dan mudah dipahami.",
-    "Dalam bekerja, saya memadukan riset pengguna, desain di Figma, dan implementasi front-end dengan React serta Tailwind CSS, sehingga hasil akhirnya konsisten dari desain sampai kode.",
+    "Saya M. Sultan Fadli, lulusan S1 Teknik Informatika ITATS (2026) dan tinggal di Surabaya. Sebagian besar project saya berupa sistem informasi berbasis web, misalnya untuk mengurus kerja praktik, menerbitkan e-tiket umroh, memesan catering, dan mencatat stok gudang.",
+    "Dalam satu project saya biasanya merangkap beberapa peran: menganalisis kebutuhan, menggambar tampilan di Figma, lalu menulis kodenya dengan Laravel. Waktu kerja praktik, saya memakai Scrum dan rutin mendemokan hasilnya ke calon pengguna supaya fiturnya bisa disesuaikan dari masukan mereka.",
+    "Saya juga pernah magang sebagai software tester di PT Vmedis, jadi sudah terbiasa mencari bug dan menuliskannya dengan jelas di Jira.",
   ],
   description:
-    "Portofolio Software Developer di Surabaya, Indonesia. Lihat hasil karya berupa website, aplikasi mobile, branding, dan desain Figma.",
+    "Portofolio M. Sultan Fadli, software developer di Surabaya. Sistem informasi berbasis web dengan Laravel: kerja praktik, e-tiket umroh, pemesanan catering, dan lainnya.",
   keywords: [
     "portofolio",
     "Software Developer",
     "Web Developer",
-    "Mobile Developer",
-    "Figma",
     "Laravel",
+    "Sistem Informasi",
     "Surabaya",
   ],
-  location: "Surabaya, Indonesia",
+  location: "Surabaya",
   email: "msfadliii@gmail.com",
   whatsapp: "6281328819948",
   linkedin: "https://www.linkedin.com/in/m-sultan-fadli-079340334/",
-  instagram: "https://www.instagram.com/username",
+  instagram: "", // kosong = tidak ditampilkan
   github: "https://github.com/msfadlii",
   cvUrl: "/cv.pdf",
   avatar: "/avatar.png",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nama-kamu.vercel.app",
-  availableForWork: true,
-  showWhatsAppButton: true,
+  showWhatsAppButton: false,
 };
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Beranda", href: "#home" },
+  { label: "Project", href: "#portfolio" },
+  { label: "Tentang", href: "#about" },
+  { label: "Kontak", href: "#contact" },
 ];
 
-export const skills: string[] = [
-  "Laravel",
-  "Figma",
-  "Prototyping",
-  "React.js",
-  "Bootstrap",
-  "Tailwind CSS",
-  "Photoshop",
-  "DaVinci Resolve",
-  "Git & GitHub",
+/** Tiga fakta singkat di bawah hero */
+export const quickFacts = [
+  { label: "Pendidikan", value: "S1 Teknik Informatika, ITATS Surabaya (2022–2026)" },
+  { label: "Sehari-hari memakai", value: "Laravel, MySQL, Figma" },
+  { label: "Saat ini", value: "Mencari kerja, dan menerima pesanan pembuatan aplikasi" },
 ];
 
-export const stats = [
-  { value: "2+", label: "Tahun pengalaman" },
-  { value: "25+", label: "Project selesai" },
+export interface SkillGroup {
+  label: string;
+  items: string[];
+}
+
+export const skillGroups: SkillGroup[] = [
+  { label: "Backend", items: ["Laravel", "MySQL"] },
+  { label: "Frontend", items: ["Bootstrap", "Tailwind CSS", "React.js"] },
+  { label: "Desain", items: ["Figma", "Prototyping"] },
+  { label: "Lainnya", items: ["Git & GitHub", "Photoshop", "DaVinci Resolve"] },
 ];
 
 export interface ExperienceItem {
@@ -90,10 +99,10 @@ export interface ExperienceItem {
 export const experiences: ExperienceItem[] = [
   {
     period: "2020 — Sekarang",
-    title: "Freelancer",
-    organization: "Freelance",
+    title: "Freelance",
+    organization: "Mandiri",
     description:
-      "Mengerjakan desain dan pengembangan website serta aplikasi untuk UMKM dan Perusahaan, dari riset, wireframe, prototype, hingga implementasi.",
+      "Mengerjakan website dan aplikasi untuk UMKM dan perusahaan, dari wireframe dan prototype sampai jadi.",
     type: "work",
   },
   {
@@ -101,7 +110,7 @@ export const experiences: ExperienceItem[] = [
     title: "Kerja Praktik",
     organization: "Institut Teknologi Adhi Tama Surabaya",
     description:
-      "Merancang, membangun dan mengembangkan Sistem Manajemen Kerja Praktik berbasis web menggunakan framework Laravel dan metodologi Scrum. Melaksanakan demonstrasi berkala bersama pihak pengguna, menyesuaikan fitur berdasarkan umpan balik (feedback), serta melakukan pengujian untuk memastikan kesesuaian fungsionalitas sistem.",
+      "Membangun Sistem Manajemen Kerja Praktik berbasis web dengan Laravel dan metode Scrum. Rutin mendemokan hasilnya ke pengguna, menyesuaikan fitur dari masukan mereka, dan menguji sistem sampai fungsinya sesuai.",
     type: "work",
   },
   {
@@ -109,15 +118,15 @@ export const experiences: ExperienceItem[] = [
     title: "S1 Teknik Informatika",
     organization: "Institut Teknologi Adhi Tama Surabaya",
     description:
-      "Fokus pada rekayasa perangkat lunak, pengembangan web, pengembangan mobile app, serta desain produk digital.",
+      "Mendalami rekayasa perangkat lunak, pengembangan web dan aplikasi mobile, serta desain produk digital.",
     type: "education",
   },
   {
     period: "2018 — 2019",
     title: "Software Tester (Magang)",
-    organization: "PT. Vmedis",
+    organization: "PT Vmedis",
     description:
-      "Menguji fungsionalitas Vmedis di platform web, desktop, dan mobile. Mendokumentasikan bug secara terstruktur dan membuat laporan di Jira.",
+      "Menguji fitur Vmedis di versi web, desktop, dan mobile, lalu mencatat bug dengan rapi dan melaporkannya lewat Jira.",
     type: "work",
   },
 ];
