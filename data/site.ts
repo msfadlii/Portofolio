@@ -82,10 +82,12 @@ export interface SkillGroup {
 }
 
 export const skillGroups: SkillGroup[] = [
-  { label: "Backend", items: ["Laravel", "MySQL"] },
-  { label: "Frontend", items: ["Bootstrap", "Tailwind CSS", "React.js"] },
-  { label: "Desain", items: ["Figma", "Prototyping"] },
-  { label: "Lainnya", items: ["Git & GitHub", "Photoshop", "DaVinci Resolve"] },
+  { label: "Backend", items: ["PHP", "Laravel", "MySQL", "Firebase"], },
+  { label: "Frontend", items: ["Bootstrap", "Tailwind CSS", "Alpine.js", "React.js"] },
+  { label: "Mobile Development", items: ["Flutter", "Java"], },
+  { label: "Tools & Workflow", items: ["Git & GitHub", "Docker"], },
+  { label: "Desain", items: ["Figma"] },
+  { label: "Lainnya", items: ["Photoshop", "DaVinci Resolve"] },
 ];
 
 export interface ExperienceItem {
