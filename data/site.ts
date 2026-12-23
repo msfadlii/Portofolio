@@ -27,18 +27,18 @@ export const siteConfig: SiteConfig = {
   shortName: "Fadli",
   role: "Software Developer",
   headline: {
-    before: "Saya developer yang membuat ",
-    highlight: "sistem informasi berbasis web",
-    after: ", dari menggali kebutuhan sampai bisa dipakai.",
+    before: "Saya mengembangkan ",
+    highlight: "sistem dan aplikasi",
+    after: " sesuai kebutuhan nyata di lapangan.",
   },
   // CEK: sesuaikan kalau ada yang tidak pas
   tagline:
-    "Lulusan Teknik Informatika ITATS Surabaya. Saya paling sering memakai Laravel dan MySQL, dengan rancangan tampilan di Figma. Sekarang saya mencari pekerjaan sebagai software developer, dan terbuka juga kalau ada yang ingin dibuatkan aplikasi.",
+    "Lulusan Teknik Informatika ITATS Surabaya. Terbiasa menggunakan Laravel dan MySQL dengan rancangan tampilan di Figma. Saat ini sedang mencari peluang sebagai software developer dan terbuka untuk proyek pengembangan aplikasi.",
   // CEK: tiga paragraf ini saya susun dari data pengalamanmu
   bio: [
     "Saya M. Sultan Fadli, lulusan S1 Teknik Informatika ITATS (2026) dan tinggal di Surabaya. Sebagian besar project saya berupa sistem informasi berbasis web, misalnya untuk mengurus kerja praktik, menerbitkan e-tiket umroh, memesan catering, dan mencatat stok gudang.",
-    "Dalam satu project saya biasanya merangkap beberapa peran: menganalisis kebutuhan, menggambar tampilan di Figma, lalu menulis kodenya dengan Laravel. Waktu kerja praktik, saya memakai Scrum dan rutin mendemokan hasilnya ke calon pengguna supaya fiturnya bisa disesuaikan dari masukan mereka.",
-    "Saya juga pernah magang sebagai software tester di PT Vmedis, jadi sudah terbiasa mencari bug dan menuliskannya dengan jelas di Jira.",
+    "Dalam sebuah proyek, saya terbiasa terlibat dari awal hingga akhir: menganalisis kebutuhan, merancang tampilan di Figma, lalu mengembangkannya dengan Laravel. Saat mengerjakan proyek kerja praktik, saya menerapkan Scrum dan rutin mendemokan hasil kerja ke pengguna agar fitur bisa langsung disesuaikan dengan masukan mereka.",
+    "Saya juga pernah magang sebagai software tester di PT Vmedis, sehingga terbiasa menemukan bug dan mendokumentasikannya secara jelas di Jira.",
   ],
   description:
     "Portofolio M. Sultan Fadli, software developer di Surabaya. Sistem informasi berbasis web dengan Laravel: kerja praktik, e-tiket umroh, pemesanan catering, dan lainnya.",
@@ -54,11 +54,11 @@ export const siteConfig: SiteConfig = {
   email: "msfadliii@gmail.com",
   whatsapp: "6281328819948",
   linkedin: "https://www.linkedin.com/in/m-sultan-fadli-079340334/",
-  instagram: "", // kosong = tidak ditampilkan
+  instagram: "", 
   github: "https://github.com/msfadlii",
   cvUrl: "/cv.pdf",
   avatar: "/avatar.png",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nama-kamu.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://portofolio-vercel-nine.vercel.app/",
   showWhatsAppButton: false,
 };
 
